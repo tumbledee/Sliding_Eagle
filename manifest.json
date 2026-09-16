@@ -1,0 +1,15 @@
+{
+    "id": "345d118b-f3a0-4255-99b9-dc59aab6032b",
+    "version": "1.0.0",
+    "name": "Slideshow",
+    "logo": "/logo.png",
+    "keywords": ["slide","diashow"],
+    "main":
+    {    
+        "serviceMode": true,
+        "devTools": true,
+        "url": "index.html",
+        "width": 640,
+        "height": 480
+    }
+}
