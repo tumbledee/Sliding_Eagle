@@ -1,15 +1,30 @@
 {
     "id": "345d118b-f3a0-4255-99b9-dc59aab6032b",
     "version": "1.0.0",
-    "name": "Slideshow",
+    "platform": "all",
+    "arch": "all",
+    "name": "A Slideshow",
     "logo": "/logo.png",
-    "keywords": ["slide","diashow"],
+    "keywords": ["a slide","diashow"," a slideshow"],
+    "devTools": true,
     "main":
     {    
         "serviceMode": true,
-        "devTools": true,
         "url": "index.html",
         "width": 640,
-        "height": 480
+        "height": 480,
+        "childWindow": true,
+        "followCursor": false,
+        "multiple": false,
+        "runAfterInstall": false
+    },
+    "preview": {
+        "jpg,png": {
+            "inspector": {
+                "path": "inspector.html",
+                "height": 100,
+                "multiSelect": false
+            }
+        }
     }
 }

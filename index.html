@@ -1,61 +1,28 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
-    <title>Inspector Plugin Example</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <script type="text/javascript" src="js/plugin.js"></script>
     <style>
-        html {
-            font-size: 11px;
-            font-family: sans-serif;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        body {
-            padding: 0;
-            margin: 0;
-            color: transparent;
-        }
-
-        /* colors for different themes */
-
-        body[theme="LIGHT"],
-        body[theme="LIGHTGRAY"] {
-            color: black;
-        }
-
-        body[theme="GRAY"],
-        body[theme="BLUE"],
-        body[theme="PURPLE"],
-        body[theme="DARK"] {
-            color: white;
+        .button {
+            border: none;
+            color: rgb(202, 63, 63);
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
         }
     </style>
 </head>
 
 <body>
-    Inspector Plugin Example
-    <script>
-        // Listen to plugin creation
-        eagle.onPluginCreate(async (plugin) => {
-
-            // Get the current theme
-            const theme = await eagle.app.theme;
-            document.body.setAttribute('theme', theme);
-
-            // Get the selected item
-            const item = await eagle.item.getSelected();
-
-            console.log(item);
-            console.log(theme);
-        });
-
-        // Listen to theme changes
-        eagle.onThemeChanged((theme) => {
-            document.body.setAttribute('theme', theme);
-        });
-    </script>
+	<div id="message"></div>
+    <div>
+        <button type="test button" class="btn-t"></button>
+    </div>
 </body>
-
 </html>
