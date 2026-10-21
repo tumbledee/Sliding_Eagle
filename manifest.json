@@ -1,30 +1,26 @@
 {
     "id": "345d118b-f3a0-4255-99b9-dc59aab6032b",
-    "version": "1.0.0",
+    "version": "1.7.6",
     "platform": "all",
     "arch": "all",
-    "name": "A Slideshow",
+    "name": "Sliding Eagle",
     "logo": "/logo.png",
-    "keywords": ["a slide","diashow"," a slideshow"],
+    "keywords": [
+        "slide",
+        "diashow",
+        "slideshow",
+        "sidecar",
+        "slide show",
+        "play",
+        "fullscreen"],
     "devTools": true,
-    "main":
-    {    
-        "serviceMode": true,
-        "url": "index.html",
-        "width": 640,
-        "height": 480,
-        "childWindow": true,
-        "followCursor": false,
-        "multiple": false,
-        "runAfterInstall": false
-    },
     "preview": {
-        "jpg,png": {
-            "inspector": {
-                "path": "inspector.html",
-                "height": 100,
-                "multiSelect": false
-            }
-        }
+    "jpg,jpeg,png,webp,gif,bmp,avif,svg,tif,tiff,heic,heif,jfif,ico,apng": {
+      "inspector": {
+        "path": "index.html",
+        "height": 300,
+        "multiSelect": true
+      }
     }
+  }
 }

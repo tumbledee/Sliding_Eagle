@@ -1,28 +1,86 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <script type="text/javascript" src="js/plugin.js"></script>
-    <style>
-        .button {
-            border: none;
-            color: rgb(202, 63, 63);
-            padding: 15px 32px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 4px 2px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Slideshow Sidecar</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-	<div id="message"></div>
-    <div>
-        <button type="test button" class="btn-t"></button>
+  <div id="panel">
+    <div class="row buttons">
+      <button id="prev" title="Previous (Left)">&#9664;&#9664;</button>
+      <button id="play" class="primary" title="Play / Pause (Space)">&#9654; Play</button>
+      <button id="next" title="Next (Right)">&#9654;&#9654;</button>
     </div>
+    <div class="row">
+      <label for="secs">Seconds</label>
+      <input id="secs" type="number" min="0.5" max="3600" step="0.5" value="5">
+      <button id="rand" class="toggle" aria-pressed="false" title="Random order (Ctrl+R)">&#128256; Random</button>
+    </div>
+    <div class="row">
+      <button id="showdata" class="toggle" aria-pressed="false" title="Show Data (Ctrl+Shift+Space)">Show Data</button>
+      <span id="count"></span>
+    </div>
+    <div class="row">
+      <label for="scope">Source</label>
+      <select id="scope">
+        <option value="selection">Current selection (Ctrl+A in view)</option>
+        <option value="folder">Selected folder(s)</option>
+      </select>
+    </div>
+    <div id="status"></div>
+    <details id="keys" open>
+      <summary>Hotkeys</summary>
+      <table class="keys">
+        <tr><td><kbd>Shift</kbd>+<kbd>Space</kbd></td><td>Start slideshow / leave edit mode and continue</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Play / Pause</td></tr>
+        <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Previous / Next image</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Toggle random</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Tags: focus input / leave again</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Folders: focus input / leave again</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td><td>Toggle Show Data</td></tr>
+        <tr><td><kbd>1</kbd>&ndash;<kbd>5</kbd> / <kbd>0</kbd></td><td>Rate image / clear rating</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>In input: add typed or selected entry</td></tr>
+        <tr><td><kbd>&uarr;</kbd> <kbd>&darr;</kbd></td><td>In input: pick suggestion</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Stop slideshow</td></tr>
+      </table>
+    </details>
+  </div>
+
+  <div id="viewer" tabindex="-1" hidden>
+    <img id="img" alt="">
+
+    <div id="folderBox" class="box left">
+      <span class="hdr" id="folderBtn" role="button">&#128193; Folders <kbd>Ctrl+F</kbd></span>
+      <div class="body">
+        <div class="chips" id="folderChips"></div>
+        <input id="folderInput" placeholder="Search or create folder..." autocomplete="off" spellcheck="false">
+        <ul class="sugg" id="folderSugg" hidden></ul>
+      </div>
+    </div>
+
+    <div id="tagBox" class="box right">
+      <span class="hdr" id="tagBtn" role="button">&#127991; Tags <kbd>Ctrl+T</kbd></span>
+      <div class="body">
+        <div class="chips" id="tagChips"></div>
+        <input id="tagInput" placeholder="Search or create tag..." autocomplete="off" spellcheck="false">
+        <ul class="sugg" id="tagSugg" hidden></ul>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="hud">
+      <button id="vprev" title="Previous">&#9664;&#9664;</button>
+      <button id="vplay" title="Play / Pause">&#10074;&#10074;</button>
+      <button id="vnext" title="Next">&#9654;&#9654;</button>
+      <button id="vrand" class="toggle" aria-pressed="false" title="Random (Ctrl+R)">&#128256;</button>
+      <span id="vcount"></span>
+      <span id="vstars"></span>
+      <button id="vclose" title="Stop (Esc)">&#10005;</button>
+    </div>
+  </div>
+
+  <script src="playlist.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
