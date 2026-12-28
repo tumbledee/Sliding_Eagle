@@ -1,0 +1,24 @@
+{
+  "id": "345d118b-f3a0-4255-99b9-dc59aab6032b",
+  "version": "1.7.6",
+  "platform": "all",
+  "arch": "all",
+  "name": "Slideshow Sidecar",
+  "logo": "/logo.png",
+  "keywords": [
+    "slideshow",
+    "slide show",
+    "play",
+    "fullscreen"
+  ],
+  "devTools": true,
+  "preview": {
+    "jpg,jpeg,png,webp,gif,bmp,avif,svg,tif,tiff,heic,heif,jfif,ico,apng": {
+      "inspector": {
+        "path": "index.html",
+        "height": 300,
+        "multiSelect": true
+      }
+    }
+  }
+}

@@ -5,7 +5,8 @@
  * through images on a timer, sequential or random.
  */
 
-const DISPLAYABLE_EXTENSION = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'avif']);
+/*
+const DISPLAYABLE_EXT = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'avif']);
 const STORAGE_KEY = 'eagle_slideshow_settings_v1';
 
 let state = {
@@ -29,8 +30,8 @@ function loadSettings() {
       state.delaySec = s.delaySec ?? 5;
       state.random = !!s.random;
     }
-  } catch (e) { /* ignore corrupt storage */ }
-}
+*///  } catch (e) { /* ignore corrupt storage */ }
+/*}
 
 function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -45,8 +46,8 @@ function setStatus(msg, isError = true) {
   p.style.color = isError ? '#ff8c8c' : '#8cff9e';
 }
 
-/* ---------------- Playlist building ---------------- */
-//#region Slideshow Build
+// ---------------- Playlist building ----------------
+
 async function buildPlaylist(source) {
   let items = [];
 
@@ -74,16 +75,16 @@ async function buildPlaylist(source) {
     items = await eagle.item.get({ folders: base.folders });
   }
 
-  items = items.filter(it => DISPLAYABLE_EXTENSION.has((it.ext || '').toLowerCase()));
+  items = items.filter(it => DISPLAYABLE_EXT.has((it.ext || '').toLowerCase()));
 
   if (items.length === 0) {
     setStatus('No displayable images (jpg/png/gif/webp/bmp/avif) found in that set.');
   }
   return items;
 }
-//#endregion
-/* ---------------- Slideshow control ---------------- */
-//#region Slide Control
+
+// ---------------- Slideshow control ---------------- 
+
 function pickNextIndex() {
   if (state.random) {
     if (state.playlist.length <= 1) return 0;
@@ -191,7 +192,7 @@ async function exitSlideshow() {
   setStatus('');
 }
 
-/* ---------------- Overlay auto-hide ---------------- */
+/// ---------------- Overlay auto-hide ---------------- 
 
 function showOverlayTemporarily() {
   const bar = el('overlayBar');
@@ -204,7 +205,7 @@ function showOverlayTemporarily() {
   }, 3000);
 }
 
-/* ---------------- Wiring ---------------- */
+// ---------------- Wiring ---------------- 
 
 function wireLauncher() {
   el('delay').value = state.delaySec;
@@ -244,7 +245,7 @@ function wireStage() {
   });
 }
 
-/* ---------------- Eagle lifecycle ---------------- */
+/* ---------------- Eagle lifecycle ---------------- 
 
 eagle.onPluginCreate(async (plugin) => {
   loadSettings();
@@ -266,3 +267,4 @@ eagle.onPluginRun(() => {
 eagle.onPluginBeforeExit(() => {
   clearTimer();
 });
+*/

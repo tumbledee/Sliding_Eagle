@@ -20,6 +20,8 @@
  * 
  */
 
+
+/*
 let randomSlide = false;
 let slideTime = 5 // seconds
 
@@ -39,3 +41,5 @@ let CurrentSelection = await eagle.time.select()
 // Opens an items
 await eagle.item.open('item_id');
 await eagle.item.open('item_id', { window: true });
+
+*/

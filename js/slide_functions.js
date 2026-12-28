@@ -1,7 +1,7 @@
 
 
 
-
+/*
 const DISPLAYABLE_EXTENSION = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'avif']);
 const STORAGE_KEY = 'eagle_slideshow_settings_v1';
 
@@ -51,8 +51,9 @@ async function buildPlaylist(source) {
   }
   return items;
 }
-
+*/
 // ----------------- Settings Storage ---------------------
+/*
 function loadSettings() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -61,9 +62,9 @@ function loadSettings() {
       state.delaySec = s.delaySec ?? 5;
       state.random = !!s.random;
     }
-  } catch (e) { /* ignore corrupt storage */ }
+  } catch (e) { /* ignore corrupt storage *//* }
 }
-
+*//*
 function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     delaySec: state.delaySec,
@@ -88,3 +89,4 @@ function play() {
 function togglePlay() {
   state.playing ? pause() : play();
 }
+  */

@@ -1,6 +1,6 @@
 //import
 /* ---------------- Eagle lifecycle ---------------- */
-
+/*
 const el = (id) => document.getElementById(id);
 
 eagle.onPluginCreate(async (plugin) => {
@@ -23,3 +23,4 @@ eagle.onPluginRun(() => {
 eagle.onPluginBeforeExit(() => {
   clearTimer();
 });
+*/
